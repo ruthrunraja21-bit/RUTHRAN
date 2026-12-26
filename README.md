@@ -2,7 +2,7 @@
 
 Static site with no build step. Run `python3 -m http.server 8000` from this directory and visit http://localhost:8000.
 
-Push the files to the root of main. In GitHub Settings → Pages select Deploy from a branch → main → / (root). The expected URL is https://ruthrunraja21-bit.github.io/RUTHRAN/.
+GitHub Pages serves the root of gh-pages. To release changes after committing on main, run `git push origin main main:gh-pages`. Live URL https://ruthrunraja21-bit.github.io/RUTHRAN/
 
 Edit index.html for project write-ups, services, email and biography. The topic buttons derive from data-topic attributes. theme.css extends the base styles. knot.js draws the draggable canvas.
 
