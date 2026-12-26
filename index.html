@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruthran — Data Engineering Portfolio</title>
+<style>
+@font-face{font-family:Space;src:url(space.ttf);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;--mint:#60ffcd;color:#f4f7f6;background:#060a0c;font:16px Arial,sans-serif}
+body{margin:auto;width:min(87%,1380px)}
+a{color:inherit;text-decoration:none}
+header,nav,footer,.actions,.bottom,.brand,article a{display:flex;align-items:center;justify-content:space-between}
+header{height:94px;border-bottom:1px solid #ffffff18;position:relative;z-index:1}
+.brand{font:700 24px Space;gap:11px;letter-spacing:-1px}
+svg{width:34px;color:var(--mint)}
+nav,.actions{gap:32px;font-size:15px}
+nav a:hover,article a:hover,footer a:hover,span,.label{color:var(--mint)}
+.pill{border:1px solid #566062;padding:12px 21px;border-radius:50px}
+.hero{min-height:calc(100svh - 94px);display:grid;align-items:center;position:relative;padding:60px 0 105px}
+.intro{position:relative;width:fit-content;pointer-events:none}
+.intro a{pointer-events:auto}
+.label,.bottom,small{font:12px monospace;letter-spacing:1.7px;text-transform:uppercase}
+.label:before{content:'';display:inline-block;width:34px;height:1px;background:currentColor;vertical-align:middle;margin-right:14px}
+h1,h2,h3{font-family:Space;letter-spacing:-.07em;margin:0}
+h1{font-size:min(10.4vw,164px);line-height:1.12;margin:14px 0}
+h2{font-size:clamp(32px,4vw,68px)}
+h3{font-size:clamp(24px,2.45vw,40px);letter-spacing:-.045em}
+p{color:#a2adb2;line-height:1.65;font-size:18px;max-width:410px;margin:20px 0 34px}
+.actions{justify-content:start;font-weight:bold}
+.primary{background:var(--mint);color:#051710;padding:17px 24px;border-radius:40px}
+.actions a:hover{filter:brightness(.85)}
+figure{position:absolute;right:-7%;width:62%;margin:0}
+canvas{display:block;width:100%;aspect-ratio:1;cursor:grab;touch-action:pan-y;background:radial-gradient(closest-side,#07372e77,transparent)}
+canvas:active{cursor:grabbing}
+.bottom{position:absolute;bottom:32px;width:100%;color:#97a7aa}
+button{background:none;color:inherit;border:1px solid #435052;border-radius:50%;width:36px;height:36px;cursor:pointer;margin-left:14px}
+section.work,footer,article{border-top:1px solid #263135;padding:60px 0}
+article{padding:32px 0}
+article:first-of-type{margin-top:42px}
+article p{margin:0;width:50%;font-size:16px}
+article span{font-size:32px}
+footer{flex-wrap:wrap;gap:26px}
+@media(max-width:800px){
+header{height:74px}.brand{font-size:20px}nav,.actions{gap:16px;font-size:14px}.pill{padding:10px 13px}
+.hero{display:flex;flex-direction:column;align-items:start;padding:55px 0 64px;min-height:0}
+h1{font-size:19vw}p{font-size:16px;margin:14px 0 24px}
+figure{position:relative;width:110%;right:5%;margin:-4% 0;order:2;z-index:0}.intro{z-index:1}
+.bottom{bottom:16px;font-size:10px;letter-spacing:1px}
+article a{display:grid;grid-template-columns:1fr auto;gap:12px}article p{grid-row:2;width:100%}
+nav a:nth-child(2){display:none}.primary{padding:15px 18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body>
+<header><a class="brand" href="#"><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><path d="M1 30 15 5h7L8 30zm11 0L26 5l4 7-10 18zm12 0 6-11 6 11z"/></svg>Ruthran</a>
+<nav><a href="#work">Projects</a><a href="https://github.com/ruthrunraja21-bit">GitHub ↗</a><a class="pill" href="#contact">Contact ↗</a></nav></header>
+<main><section class="hero">
+<figure><canvas width="900" height="900" aria-label="Rotating trefoil knot made of glowing particles. Drag to rotate."></canvas></figure>
+<div class="intro"><div class="label">Chennai, India</div>
+<h1>Ruthran<span>.</span></h1>
+<h3>Aspiring Data Engineer</h3>
+<p>I build data pipelines with Python and SQL, and explore machine learning through hands-on projects.</p>
+<div class="actions"><a class="primary" href="#work">View projects　↓</a><a href="https://github.com/ruthrunraja21-bit">GitHub　↗</a></div></div>
+<div class="bottom"><a href="#work">↓　Scroll to explore</a><div>↔　Drag to rotate<button aria-label="Pause rotation">Ⅱ</button></div></div>
+</section>
+<section id="work" class="work"><h2>Selected projects<span>.</span></h2>
+<article><a href="https://github.com/ruthrunraja21-bit/FramLink"><h3>FarmLink AI</h3><p>A machine learning assistant that uses soil and environmental data to recommend crops and fertilizers.</p><span>↗</span></a></article>
+<article><a href="https://github.com/ruthrunraja21-bit/quizmaster"><h3>Quiz Master</h3><p>A quiz platform where admins manage questions and students track their progress on a personal dashboard.</p><span>↗</span></a></article>
+<article><a href="https://github.com/ruthrunraja21-bit/RUTHRAN"><h3>Particle knot</h3><p>The interactive sculpture on this page. JavaScript projects thousands of points from 3D space onto a canvas.</p><span>↗</span></a></article>
+</section></main>
+<footer id="contact"><h2>Get in touch<span>.</span></h2><a href="mailto:ruthrunraja21@gmail.com">ruthrunraja21@gmail.com ↗</a></footer>
+<script src="knot.js"></script></body></html>
