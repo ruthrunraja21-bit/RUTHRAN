@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ruthran — Data Engineering Portfolio</title>
+<title>Ruthran S — Data Engineering Portfolio</title>
 <style>
 @font-face{font-family:Space;src:url(space.ttf);font-weight:700;font-display:swap}
 *{box-sizing:border-box}
@@ -54,23 +54,43 @@ i:after{content:"";position:absolute;right:0;top:50%;width:.4em;height:.4em;bord
 .down{transform:rotate(90deg)}
 button{font-size:0}button:before{content:"";display:inline-block;width:4px;height:11px;border:solid currentColor;border-width:0 3px}
 button[aria-label^=Play]:before{width:0;height:0;border:6px solid transparent;border-left:10px solid currentColor;transform:translateX(4px)}
-</style></head>
+</style><link rel="stylesheet" href="theme.css"></head>
 <body>
 <header><a class="brand" href="#"><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><path d="M1 30 15 5h7L8 30zm11 0L26 5l4 7-10 18zm12 0 6-11 6 11z"/></svg>Ruthran</a>
-<nav><a href="#work">Projects</a><a href="https://github.com/ruthrunraja21-bit">GitHub <i aria-hidden="true"></i></a><a class="pill" href="#contact">Contact <i aria-hidden="true"></i></a></nav></header>
+<nav><a href="#work">Projects</a><a href="#services">Services</a><a href="#about">About</a><a class="pill" href="#contact">Contact <i aria-hidden="true"></i></a></nav></header>
 <main><section class="hero">
 <figure><canvas width="900" height="900" aria-label="Rotating trefoil knot made of glowing particles. Drag to rotate."></canvas></figure>
 <div class="intro"><div class="label">Chennai, India</div>
 <h1>Ruthran<span>.</span></h1>
-<h3>Aspiring Data Engineer</h3>
-<p>I build data pipelines with Python and SQL, and explore machine learning through hands-on projects.</p>
+<h3>Data Engineering & Applied ML</h3>
+<p>I turn raw data into dashboards and predictive models, and build hardware prototypes that connect sensors to software.</p>
 <div class="actions"><a class="primary" href="#work">View projects　<i class="down" aria-hidden="true"></i></a><a href="https://github.com/ruthrunraja21-bit">GitHub　<i aria-hidden="true"></i></a></div></div>
 <div class="bottom"><a href="#work"><i class="down" aria-hidden="true"></i>　Scroll to explore</a><div>Drag to rotate<button aria-label="Pause rotation">Ⅱ</button></div></div>
 </section>
-<section id="work" class="work"><h2>Selected projects<span>.</span></h2>
-<article><a href="https://github.com/ruthrunraja21-bit/FramLink"><h3>FarmLink AI</h3><p>A machine learning assistant that uses soil and environmental data to recommend crops and fertilizers.</p><span><i aria-hidden="true"></i></span></a></article>
-<article><a href="https://github.com/ruthrunraja21-bit/quizmaster"><h3>Quiz Master</h3><p>A quiz platform where admins manage questions and students track their progress on a personal dashboard.</p><span><i aria-hidden="true"></i></span></a></article>
-<article><a href="https://github.com/ruthrunraja21-bit/RUTHRAN"><h3>Particle knot</h3><p>The interactive sculpture on this page. JavaScript projects thousands of points from 3D space onto a canvas.</p><span><i aria-hidden="true"></i></span></a></article>
-</section></main>
-<footer id="contact"><h2>Get in touch<span>.</span></h2><a href="mailto:ruthrunraja21@gmail.com">ruthrunraja21@gmail.com <i aria-hidden="true"></i></a></footer>
-<script src="knot.js"></script></body></html>
+
+<section id="work" class="work"><div class="label">01 / Portfolio</div><h2>Selected projects<span>.</span></h2>
+<div id="filters" hidden></div><div id="projects">
+<article data-topic="Machine learning"><small>Machine learning</small><h3>Bank marketing prediction</h3><p>Can a bank identify customers likely to subscribe to a term deposit? I cleaned the UCI campaign data and engineered features in Python.</p><details><summary>How it works</summary><p>I tuned a Random Forest with GridSearchCV and built a Streamlit app to explore predictions. The model achieved 89% accuracy and a ROC-AUC of 0.92.</p></details><div class="stack">SQL · Pandas · Scikit-learn · Streamlit</div></article>
+<article data-topic="Dashboards"><small>Dashboards</small><h3>Quiz Master</h3><p>Students can take quizzes, see their scores and track progress through a personal dashboard.</p><details><summary>How it works</summary><p>Summary charts turn quiz attempts into a performance history. Separate admin tools let instructors manage questions and quizzes.</p><a href="https://github.com/ruthrunraja21-bit/quizmaster">View repository <i></i></a></details><div class="stack">Flask · SQLAlchemy · Data visualization</div></article>
+<article data-topic="Hardware"><small>Hardware</small><h3>Power from footsteps</h3><p>A mobile charging prototype captures energy from footsteps using piezoelectric sensors.</p><details><summary>How it works</summary><p>The sensors feed a boost converter and battery. I integrated an Arduino Uno, RFID module and LCD to complete the prototype.</p></details><div class="stack">Arduino Uno · PZT · RFID</div></article>
+<article data-topic="Machine learning"><small>Machine learning</small><h3>FarmLink AI</h3><p>FarmLink uses soil and weather conditions to recommend crops and fertilizers.</p><details><summary>How it works</summary><p>A separate image classification workflow checks uploaded plant photos for signs of disease. Farmers can explore the results through a conversational interface.</p><a href="https://github.com/ruthrunraja21-bit/FramLink">View repository <i></i></a></details><div class="stack">Machine learning · Image classification</div></article>
+<article data-topic="Hardware"><small>Hardware</small><h3>Angled-gate transistor research</h3><p>I simulated a 120° gate in an AlGaN/GaN MIS-HEMT to study electric field distribution and gate leakage.</p><details><summary>How it works</summary><p>I compared current–voltage curves, transconductance and gate capacitance, then presented the research at an IEEE conference.</p></details><div class="stack">Synopsys Sentaurus TCAD · Device simulation</div></article>
+<article data-topic="Machine learning"><small>Machine learning</small><h3>Heart disease risk chatbot</h3><p>A conversational research demo collects health indicators and estimates heart disease risk.</p><details><summary>How it works</summary><p>The React interface sends inputs to a FastAPI backend. A Random Forest trained on the UCI Heart Disease dataset returns a risk estimate for educational use only.</p><a href="https://github.com/ruthrunraja21-bit/Heart_disease">View repository <i></i></a></details><div class="stack">React · FastAPI · Scikit-learn</div></article>
+
+</div>
+<div class="sub"><h3>Latest on GitHub</h3><small id="status"></small></div>
+<div id="feed"><a href="https://github.com/ruthrunraja21-bit?tab=repositories">Browse public repositories <i></i></a></div>
+</section>
+<section class="work" id="services"><div class="label">02 / Services</div><h2>What I offer<span>.</span></h2>
+<div class="offers">
+<div><b>01</b><h3>Dashboard creation</h3><p>I clean spreadsheet or SQL data, define KPIs with you and build interactive Power BI dashboards with filters and trend charts.</p><a href="mailto:ruthrunraja21@gmail.com?subject=Dashboard%20creation">Discuss a project <i></i></a></div><div><b>02</b><h3>Machine learning</h3><p>I prepare datasets, compare models and deliver a prediction demo with an evaluation report and clear limits on its use.</p><a href="mailto:ruthrunraja21@gmail.com?subject=Machine%20learning">Discuss a project <i></i></a></div><div><b>03</b><h3>Hardware projects</h3><p>I prototype Arduino circuits, integrate sensors and displays, and provide wiring diagrams, firmware and testing notes.</p><a href="mailto:ruthrunraja21@gmail.com?subject=Hardware%20projects">Discuss a project <i></i></a></div>
+</div></section>
+<section class="work" id="about"><div class="label">03 / Background</div><h2>About me<span>.</span></h2>
+<div class="bio"><div><p>I’m Ruthran S, a Chennai-based data engineer. I studied Electronics and Communication Engineering at SRM Institute of Science and Technology, specializing in Data Science (2022–2026, CGPA 8.25/10).</p>
+<p>I use Python, SQL, PostgreSQL and MySQL to clean, validate and transform data. I’m currently learning PySpark and Azure.</p>
+<p>My health monitoring wristband concept placed third among 450 teams at National Ideathon 4.0. I also worked on visual design at Glitch Labz and audio and video production at Alpha Studios.</p></div>
+<div><div class="badge-base LI-profile-badge" data-locale="en_US" data-size="medium" data-theme="dark" data-type="VERTICAL" data-vanity="ruthran-s-853804279" data-version="v1"><a class="badge-base__link LI-simple-link" href="https://www.linkedin.com/in/ruthran-s-853804279/">Ruthran S on LinkedIn <i></i></a></div>
+<a class="social" href="https://www.linkedin.com/in/ruthran-s-853804279/">View LinkedIn profile <i></i></a></div></div></section></main>
+<footer id="contact"><h2>Get in touch<span>.</span></h2><a href="mailto:ruthrunraja21@gmail.com">ruthrunraja21@gmail.com <i></i></a></footer>
+<script src="knot.js"></script><script src="portfolio.js"></script>
+</body></html>
