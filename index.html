@@ -49,23 +49,28 @@ article a{display:grid;grid-template-columns:1fr auto;gap:12px}article p{grid-ro
 nav a:nth-child(2){display:none}.primary{padding:15px 18px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+i{display:inline-block;width:.8em;height:1px;background:currentColor;position:relative;vertical-align:middle;transform:rotate(-45deg)}
+i:after{content:"";position:absolute;right:0;top:50%;width:.4em;height:.4em;border:solid currentColor;border-width:1px 1px 0 0;transform:translateY(-50%) rotate(45deg)}
+.down{transform:rotate(90deg)}
+button{font-size:0}button:before{content:"";display:inline-block;width:4px;height:11px;border:solid currentColor;border-width:0 3px}
+button[aria-label^=Play]:before{width:0;height:0;border:6px solid transparent;border-left:10px solid currentColor;transform:translateX(4px)}
 </style></head>
 <body>
 <header><a class="brand" href="#"><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><path d="M1 30 15 5h7L8 30zm11 0L26 5l4 7-10 18zm12 0 6-11 6 11z"/></svg>Ruthran</a>
-<nav><a href="#work">Projects</a><a href="https://github.com/ruthrunraja21-bit">GitHub ↗</a><a class="pill" href="#contact">Contact ↗</a></nav></header>
+<nav><a href="#work">Projects</a><a href="https://github.com/ruthrunraja21-bit">GitHub <i aria-hidden="true"></i></a><a class="pill" href="#contact">Contact <i aria-hidden="true"></i></a></nav></header>
 <main><section class="hero">
 <figure><canvas width="900" height="900" aria-label="Rotating trefoil knot made of glowing particles. Drag to rotate."></canvas></figure>
 <div class="intro"><div class="label">Chennai, India</div>
 <h1>Ruthran<span>.</span></h1>
 <h3>Aspiring Data Engineer</h3>
 <p>I build data pipelines with Python and SQL, and explore machine learning through hands-on projects.</p>
-<div class="actions"><a class="primary" href="#work">View projects　↓</a><a href="https://github.com/ruthrunraja21-bit">GitHub　↗</a></div></div>
-<div class="bottom"><a href="#work">↓　Scroll to explore</a><div>↔　Drag to rotate<button aria-label="Pause rotation">Ⅱ</button></div></div>
+<div class="actions"><a class="primary" href="#work">View projects　<i class="down" aria-hidden="true"></i></a><a href="https://github.com/ruthrunraja21-bit">GitHub　<i aria-hidden="true"></i></a></div></div>
+<div class="bottom"><a href="#work"><i class="down" aria-hidden="true"></i>　Scroll to explore</a><div>Drag to rotate<button aria-label="Pause rotation">Ⅱ</button></div></div>
 </section>
 <section id="work" class="work"><h2>Selected projects<span>.</span></h2>
-<article><a href="https://github.com/ruthrunraja21-bit/FramLink"><h3>FarmLink AI</h3><p>A machine learning assistant that uses soil and environmental data to recommend crops and fertilizers.</p><span>↗</span></a></article>
-<article><a href="https://github.com/ruthrunraja21-bit/quizmaster"><h3>Quiz Master</h3><p>A quiz platform where admins manage questions and students track their progress on a personal dashboard.</p><span>↗</span></a></article>
-<article><a href="https://github.com/ruthrunraja21-bit/RUTHRAN"><h3>Particle knot</h3><p>The interactive sculpture on this page. JavaScript projects thousands of points from 3D space onto a canvas.</p><span>↗</span></a></article>
+<article><a href="https://github.com/ruthrunraja21-bit/FramLink"><h3>FarmLink AI</h3><p>A machine learning assistant that uses soil and environmental data to recommend crops and fertilizers.</p><span><i aria-hidden="true"></i></span></a></article>
+<article><a href="https://github.com/ruthrunraja21-bit/quizmaster"><h3>Quiz Master</h3><p>A quiz platform where admins manage questions and students track their progress on a personal dashboard.</p><span><i aria-hidden="true"></i></span></a></article>
+<article><a href="https://github.com/ruthrunraja21-bit/RUTHRAN"><h3>Particle knot</h3><p>The interactive sculpture on this page. JavaScript projects thousands of points from 3D space onto a canvas.</p><span><i aria-hidden="true"></i></span></a></article>
 </section></main>
-<footer id="contact"><h2>Get in touch<span>.</span></h2><a href="mailto:ruthrunraja21@gmail.com">ruthrunraja21@gmail.com ↗</a></footer>
+<footer id="contact"><h2>Get in touch<span>.</span></h2><a href="mailto:ruthrunraja21@gmail.com">ruthrunraja21@gmail.com <i aria-hidden="true"></i></a></footer>
 <script src="knot.js"></script></body></html>
