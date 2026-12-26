@@ -31,7 +31,7 @@ async function refresh(){
   try{
     const response=await fetch('https://api.github.com/users/'+owner+'/repos?sort=pushed&per_page=100',{signal:AbortSignal.timeout(8000)})
     if(!response.ok)throw Error()
-    const items=(await response.json()).filter(r=>!r.fork&&!r.archived&&r.size&&r.name!=='RUTHRAN').slice(0,3)
+    const items=(await response.json()).filter(r=>!r.fork&&!r.archived&&r.size&&!['RUTHRAN','ruthran-portfolio'].includes(r.name)).slice(0,3)
     showRepos(items,'Recent pushes')
     try{localStorage.setItem('repos',JSON.stringify(items))}catch{}
   }catch{
@@ -51,3 +51,29 @@ const observer=new IntersectionObserver(entries=>{
   document.body.append(script)
 },{rootMargin:'400px'})
 observer.observe(document.querySelector('#about'))
+
+const inquiry=document.querySelector('#inquiry')
+const feedback=inquiry.querySelector('[role=status]')
+const fields=inquiry.elements
+document.querySelectorAll('.offers a').forEach(link=>{
+  link.onclick=()=>{fields.service.value=link.parentElement.querySelector('h3').textContent}
+})
+fields.message.oninput=()=>fields.message.setCustomValidity(fields.message.value.trim()?'':'Please enter a message.')
+function draft(){
+  return [fields.message.value.trim(),'',fields.sender.value.trim(),fields.reply.value].join('\r\n')
+}
+inquiry.onsubmit=event=>{
+  event.preventDefault()
+  feedback.textContent='Send the draft in your email app. If it didn’t open, copy the message and email ruthrunraja21@gmail.com.'
+  location.href='mailto:ruthrunraja21@gmail.com?subject='+encodeURIComponent(fields.service.value)+'&body='+encodeURIComponent(draft())
+}
+document.querySelector('#copy').onclick=async()=>{
+  if(!inquiry.reportValidity())return
+  try{
+    await navigator.clipboard.writeText(fields.service.value+'\n\n'+draft())
+    feedback.textContent='Copied. Paste your message into an email to ruthrunraja21@gmail.com.'
+  }catch{
+    fields.message.select()
+    feedback.textContent='Copy the selected text manually and email ruthrunraja21@gmail.com.'
+  }
+}

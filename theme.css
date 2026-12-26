@@ -27,3 +27,14 @@ details{margin-bottom:8px}
 @media(max-width:950px){.offers,#feed,.bio{grid-template-columns:1fr}nav a:nth-child(2){display:block}nav a:nth-child(3){display:none}}
 @media(max-width:700px){#projects{grid-template-columns:1fr}header{gap:8px}nav{gap:10px;font-size:13px}.brand{gap:4px;font-size:17px}.brand svg{width:24px}.pill{padding:9px}.hero{overflow:visible}.bottom{font-size:9px}#filters button{padding:0 12px}}
 @media(max-width:365px){nav a:first-child{display:none}}
+#contact{display:grid;grid-template-columns:4fr 6fr;gap:5%;align-items:start}
+#contact h2{margin-top:16px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;font-size:15px}
+.wide{grid-column:1/-1}
+input,textarea,select{color-scheme:dark;display:block;width:100%;margin-top:9px;background:#0e191a;color:white;border:1px solid #34504d;border-radius:10px;padding:14px;font:16px Arial;resize:vertical}
+form :focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+form button{width:auto;height:auto;margin:4px 8px 4px 0;padding:15px 18px;border-radius:40px;font:bold 14px Arial}
+form button:before{display:none}
+form p{font-size:14px;margin:10px 0}
+@media(max-width:850px){#contact{grid-template-columns:1fr;gap:36px}}
+@media(max-width:550px){form{grid-template-columns:1fr}}
