@@ -38,16 +38,16 @@
 <style>
 @font-face{font-family:Space;src:url(../space.ttf);font-weight:700;font-display:swap}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;--mint:#60ffcd;color:#f4f7f6;background:#060a0c;font:16px Arial,sans-serif}
+html{scroll-behavior:smooth;--accent:#ff4352;color:#f4f7f6;background:#050505;font:16px Arial,sans-serif}
 body{margin:auto;width:min(87%,1380px)}
 a{color:inherit;text-decoration:none}
 header,nav,footer,.actions,.bottom,.brand,article a{display:flex;align-items:center;justify-content:space-between}
 header{height:94px;border-bottom:1px solid #ffffff18;position:relative;z-index:1}
 .brand{font:700 24px Space;gap:11px;letter-spacing:-1px}
-svg{width:34px;color:var(--mint)}
+svg{width:34px;color:var(--accent)}
 nav,.actions{gap:32px;font-size:15px}
-nav a:hover,article a:hover,footer a:hover,span,.label{color:var(--mint)}
-.pill{border:1px solid #566062;padding:12px 21px;border-radius:50px}
+nav a:hover,article a:hover,footer a:hover,span,.label{color:var(--accent)}
+.pill{border:1px solid #754349;padding:12px 21px;border-radius:50px}
 .hero{min-height:calc(100svh - 94px);display:grid;align-items:center;position:relative;padding:60px 0 105px}
 .intro{position:relative;width:fit-content;pointer-events:none}
 .intro a{pointer-events:auto}
@@ -57,16 +57,16 @@ h1,h2,h3{font-family:Space;letter-spacing:-.07em;margin:0}
 h1{font-size:min(10.4vw,164px);line-height:1.12;margin:14px 0}
 h2{font-size:clamp(32px,4vw,68px)}
 h3{font-size:clamp(24px,2.45vw,40px);letter-spacing:-.045em}
-p{color:#a2adb2;line-height:1.65;font-size:18px;max-width:410px;margin:20px 0 34px}
+p{color:#c3babc;line-height:1.65;font-size:18px;max-width:410px;margin:20px 0 34px}
 .actions{justify-content:start;font-weight:bold}
-.primary{background:var(--mint);color:#051710;padding:17px 24px;border-radius:40px}
+.primary{background:var(--accent);color:#fff;padding:17px 24px;border-radius:40px}
 .actions a:hover{filter:brightness(.85)}
 figure{position:absolute;right:-7%;width:62%;margin:0}
-canvas{display:block;width:100%;aspect-ratio:1;cursor:grab;touch-action:pan-y;background:radial-gradient(closest-side,#07372e77,transparent)}
+canvas{display:block;width:100%;aspect-ratio:1;cursor:grab;touch-action:pan-y;background:radial-gradient(closest-side,#9c001455,transparent)}
 canvas:active{cursor:grabbing}
-.bottom{position:absolute;bottom:32px;width:100%;color:#97a7aa}
-button{background:none;color:inherit;border:1px solid #435052;border-radius:50%;width:36px;height:36px;cursor:pointer;margin-left:14px}
-section.work,footer,article{border-top:1px solid #263135;padding:60px 0}
+.bottom{position:absolute;bottom:32px;width:100%;color:#c2b8bb}
+button{background:none;color:inherit;border:1px solid #99414a;border-radius:50%;width:36px;height:36px;cursor:pointer;margin-left:14px}
+section.work,footer,article{border-top:1px solid #342326;padding:60px 0}
 article{padding:32px 0}
 article:first-of-type{margin-top:42px}
 article p{margin:0;width:50%;font-size:16px}
@@ -92,13 +92,13 @@ button[aria-label^=Play]:before{width:0;height:0;border:6px solid transparent;bo
 <header><a class="brand" href="https://ruthrunraja21-bit.github.io/RUTHRAN/ruthran-portfolio/"><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><path d="M1 30 15 5h7L8 30zm11 0L26 5l4 7-10 18zm12 0 6-11 6 11z"/></svg>Ruthran</a>
 <nav><a href="#work">Projects</a><a href="#services">Services</a><a href="#about">About</a><a class="pill" href="#contact">Contact <i aria-hidden="true"></i></a></nav></header>
 <main><section class="hero">
-<figure><canvas width="900" height="900" aria-label="Rotating trefoil knot made of glowing particles. Drag to rotate."></canvas></figure>
+<figure><canvas width="900" height="900" aria-label="Rotating trefoil knot made of polished red metal. Drag to rotate."></canvas></figure>
 <div class="intro"><div class="label">Chennai, India</div>
 <h1>Ruthran<span>.</span></h1>
 <h3>Data Engineering & Applied ML</h3>
 <p>I’m Ruthran S, a data engineer in Chennai. I build Python and SQL pipelines, Power BI dashboards and machine learning models.</p>
 <div class="actions"><a class="primary" href="#work">View projects　<i class="down" aria-hidden="true"></i></a><a href="https://github.com/ruthrunraja21-bit">GitHub　<i aria-hidden="true"></i></a></div></div>
-<div class="bottom"><a href="#work"><i class="down" aria-hidden="true"></i>　Scroll to explore</a><div>Drag to rotate<button aria-label="Pause rotation">Ⅱ</button></div></div>
+<div class="bottom"><a href="#work"><i class="down" aria-hidden="true"></i>　Scroll to explore</a><div>Drag to rotate<button id="motion" aria-label="Pause motion">Ⅱ</button></div></div>
 </section>
 
 <section id="work" class="work"><div class="label">01 / Portfolio</div><h2>Selected projects<span>.</span></h2>

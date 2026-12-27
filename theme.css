@@ -2,18 +2,18 @@ body{overflow-x:clip}
 .hero{overflow:clip;overflow-clip-margin:6vw}
 .work h2{margin:14px 0 36px}
 #projects,.offers,#feed,.bio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-article,.offers>div,#feed a{border:1px solid #213332;border-radius:18px;background:linear-gradient(145deg,#101d1d,#090e11);padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;align-items:start}
+article,.offers>div,#feed a{border:1px solid #462328;border-radius:18px;background:linear-gradient(145deg,#211013e8,#090809f5);padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;align-items:start}
 article:first-of-type{margin:0}
-article:hover,.offers>div:hover,#feed a:hover{border-color:#438a78}
-small,b,summary,.offers a,.social,.badge-base a,article a{color:var(--mint)}
+article:hover,.offers>div:hover,#feed a:hover{border-color:#ff354a}
+small,b,summary,.offers a,.social,.badge-base a,article a{color:var(--accent)}
 article h3,.offers h3{margin-top:20px;letter-spacing:-.04em}
 article p,.offers p,.bio p{max-width:620px;font-size:17px;margin:16px 0 22px}
 summary{cursor:pointer}
-.stack{margin-top:auto;padding-top:28px;font:13px/1.7 monospace;color:#92aba8}
+.stack{margin-top:auto;padding-top:28px;font:13px/1.7 monospace;color:#c4a6ac}
 details{margin-bottom:8px}
 #filters button{font:14px Arial;width:auto;padding:0 17px;margin:0 6px 14px 0;border-radius:40px}
 #filters button:before{display:none}
-#filters button[aria-pressed=true]{background:var(--mint);color:#061210}
+#filters button[aria-pressed=true]{background:var(--accent);color:#fff}
 #filters{margin-bottom:12px}
 [hidden]{display:none!important}
 .sub{display:flex;align-items:center;justify-content:space-between;margin:56px 0 24px;flex-wrap:wrap;gap:16px}
@@ -31,10 +31,30 @@ details{margin-bottom:8px}
 #contact h2{margin-top:16px}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;font-size:15px}
 .wide{grid-column:1/-1}
-input,textarea,select{color-scheme:dark;display:block;width:100%;margin-top:9px;background:#0e191a;color:white;border:1px solid #34504d;border-radius:10px;padding:14px;font:16px Arial;resize:vertical}
-form :focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+input,textarea,select{color-scheme:dark;display:block;width:100%;margin-top:9px;background:#150d10;color:white;border:1px solid #593036;border-radius:10px;padding:14px;font:16px Arial;resize:vertical}
+form :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 form button{width:auto;height:auto;margin:4px 8px 4px 0;padding:15px 18px;border-radius:40px;font:bold 14px Arial}
 form button:before{display:none}
 form p{font-size:14px;margin:10px 0}
 @media(max-width:850px){#contact{grid-template-columns:1fr;gap:36px}}
 @media(max-width:550px){form{grid-template-columns:1fr}}
+html{background:#050505;--accent:#ff4957}
+body{isolation:isolate}
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 85% 45%,#28040888,transparent 60%),radial-gradient(ellipse at 0 100%,#22020899,transparent 45%);touch-action:auto}
+.primary,#filters button[aria-pressed=true]{background:linear-gradient(120deg,#fc2338,#bb0015);box-shadow:0 6px 34px #ff001531}
+h1{letter-spacing:-.085em}
+h1 span{color:#f5162d;text-shadow:0 0 46px #ff001790}
+.pill{background:#2c060b;border-color:#f52539}
+article,.offers>div,#feed a,form{transition:transform .18s ease-out,border-color .3s;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:inset 0 1px #ffffff0b,0 22px 38px #0005}
+article,.offers>div,#contact>div,#certifications,.bio>div:last-child{position:relative}
+canvas.mini{width:90px;position:absolute;top:0;right:0;pointer-events:none}
+article h3,.offers h3{margin-top:36px}
+#about canvas.mini,#contact canvas.mini{position:static;display:block;width:175px}
+#certifications canvas.mini{width:min(28%,245px);top:50%;transform:translateY(-50%)}
+#certifications h2,#certifications a{max-width:72%}
+form{background:#10090bef;border:1px solid #472129;padding:clamp(16px,3vw,42px);border-radius:22px}
+#motion{position:fixed;bottom:23px;right:2%;background:#19090bf2;color:#ff5965;z-index:5;width:44px;height:44px}
+.bottom{padding-right:48px}
+#motion[aria-label^=Play]:before{width:0;height:0;border:6px solid transparent;border-left:10px solid currentColor;transform:translateX(4px)}
+@media(max-width:800px){#motion{bottom:8px}#certifications h2{font-size:7vw}.hero figure{margin-top:0}#about canvas.mini,#contact canvas.mini{width:108px}.bio{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
