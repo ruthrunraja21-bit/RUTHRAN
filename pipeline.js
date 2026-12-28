@@ -286,3 +286,143 @@ stages.forEach((stage,i)=>{
   }
   requestAnimationFrame(animate)
 })()
+
+// Project the server aisle from world coordinates, with DOM hit targets on each rack.
+;(()=>{
+  const room=document.querySelector('#room'),canvas=document.querySelector('#aisle')
+  const ctx=canvas.getContext('2d'),dialog=document.querySelector('#project')
+  const projects=[...document.querySelectorAll('#projects article')]
+  const labels=['Bank ML','Quiz','Power','Farm AI','HEMT','Heart AI']
+  const buttons=projects.map((article,i)=>{
+    const button=document.createElement('button')
+    button.className='rack'
+    button.innerHTML='<em><small>SRV 0'+(i+1)+'</small>'+labels[i]+'</em>'
+    button.setAttribute('aria-label','Open '+article.querySelector('h3').textContent)
+    button.onclick=()=>{
+      const spec=document.querySelector('#spec')
+      spec.replaceChildren(...[...article.querySelectorAll('small,h3,p,a,.stack')].map(el=>el.cloneNode(true)))
+      dialog.showModal()
+    }
+    room.append(button)
+    return button
+  })
+  document.querySelector('#closeRack').onclick=()=>dialog.close()
+  dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+  let w,h,cx=0,cy=0,tx=0,ty=0,age=0,previous=0,seen=false
+  const colors=['#30dcff','#aa52ff']
+  function project(x,y,z){
+    return [w*(.5+(x-cx)/z),h*(.5+(y-cy)/z)]
+  }
+  function line(a,b,color,width=1){
+    ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke()
+  }
+  function face(points,color){
+    ctx.beginPath();points.forEach(p=>ctx.lineTo(...p));ctx.closePath();ctx.fillStyle=color;ctx.fill()
+  }
+  function draw(){
+    const glow=ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,w*.64)
+    glow.addColorStop(0,'#381276');glow.addColorStop(.45,'#111336');glow.addColorStop(1,'#03030d')
+    ctx.fillStyle=glow;ctx.fillRect(0,0,w,h)
+    for(const s of [-1,1]){
+      for(let x=-6;x<=6;x+=.35)line(project(x,s,1),project(x,s,17),'#6766c051')
+      for(let z=1;z<=17;z+=.48)line(project(-9,s,z),project(9,s,z),'#7c67ff55')
+      for(const dir of [-1,1]){
+        const a=project(dir*.16,s,1),b=project(dir*.16,s,17)
+        ctx.shadowColor=colors[dir>0?1:0];ctx.shadowBlur=13
+        line(a,b,ctx.shadowColor,2)
+        const z=2+age*2%10
+        line(project(dir*.16,s,z),project(dir*.16,s,z+.7),'#fff',3)
+        ctx.shadowBlur=0
+      }
+    }
+    // Three rack pairs at progressively greater depths.
+    for(let depth=2;depth>=0;depth--)for(const sign of [-1,1]){
+      const i=sign<0?depth:5-depth,accent=colors[i%2]
+      const z=[2.3,3.85,6.4][depth]
+      const inner=.71,outer=1.10
+      const p=project(sign*inner,-.85,z),q=project(sign*outer,.85,z)
+      const left=Math.min(p[0],q[0]),top=p[1],width=Math.abs(p[0]-q[0]),height=q[1]-top
+      const far=project(sign*inner,-.85,z*1.5)
+      face([p,far,project(sign*inner,.85,z*1.5),project(sign*inner,.85,z)],sign<0?'#101739':'#1b103b')
+      for(let j=0;j<16;j++){
+        const yy=-.85+1.7*j/16
+        line(project(sign*inner,yy,z),project(sign*inner,yy,z*1.5),j%5?'#303460':'#555ca6')
+      }
+      ctx.fillStyle='#07091a';ctx.fillRect(left,top,width,height)
+      ctx.strokeStyle=accent;ctx.lineWidth=1.3;ctx.strokeRect(left,top,width,height)
+      ctx.shadowColor=accent;ctx.shadowBlur=11
+      line(p,project(sign*inner,.85,z),accent,3)
+      ctx.shadowBlur=0
+      for(let j=0;j<14;j++){
+        const row=top+height*(.03+j*.068)
+        ctx.fillStyle='#202642';ctx.fillRect(left+width*.06,row,width*.88,height*.052)
+        ctx.fillStyle='#060a19';ctx.fillRect(left+width*.1,row+height*.01,width*.49,height*.03)
+        for(let k=0;k<3;k++){
+          ctx.fillStyle=sin(age*3+j*7+k*11+i)>.2?accent:'#434978'
+          ctx.fillRect(left+width*(.66+k*.09),row+height*.02,width*.05,Math.max(2,height*.009))
+        }
+      }
+      Object.assign(buttons[i].style,{left:left+'px',top:top+'px',width:width+'px',height:height+'px'})
+    }
+    // Central illuminated database stack
+    const [x,y]=project(0,0,10),r=w*.041
+    for(let i=2;i>=0;i--){
+      const yy=y+(i-1)*h*.05+sin(age*2)*3
+      ctx.fillStyle='#261968';ctx.strokeStyle='#8adfff'
+      ctx.fillRect(x-r,yy,r*2,h*.028)
+      for(const offset of [h*.028,0]){
+        ctx.beginPath();ctx.ellipse(x,yy+offset,r,h*.017,0,0,Math.PI*2);ctx.fill();ctx.stroke()
+      }
+    }
+  }
+  new ResizeObserver(()=>{
+    w=room.clientWidth;h=room.clientHeight
+    const d=Math.min(2,devicePixelRatio)
+    canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);draw()
+  }).observe(room)
+  room.onpointermove=e=>{
+    const rect=room.getBoundingClientRect()
+    tx=((e.clientX-rect.left)/w-.5)*.08
+    ty=((e.clientY-rect.top)/h-.5)*.28
+  }
+  room.onpointerleave=()=>tx=ty=0
+  new IntersectionObserver(([entry])=>seen=entry.isIntersecting).observe(room)
+  const bars=Array.from({length:28},()=>document.querySelector('#bars').appendChild(document.createElement('div')))
+  const events=new Map(),history=[],log=document.querySelector('#log')
+  let batch=0
+  function ingest(){
+    const count=18+Math.floor(Math.random()*42)
+    for(let j=0;j<count;j++)events.set(batch+'-'+j,{batch,value:j})
+    if(batch>=28)for(const [id,event] of events)if(event.batch===batch-28)events.delete(id)
+    batch++;history.push(count);if(history.length>28)history.shift()
+    bars.forEach((bar,i)=>bar.style.height=(history[i]||0)*1.65+'%')
+    document.querySelector('#rows').textContent=events.size+' rows · '+count+' new'
+    log.textContent='$ extract --batch '+batch+'\n> validate '+count+' events  [OK]\n> insert into events '
+  }
+  ingest()
+  let next=2
+  function loop(now){
+    if(seen&&running&&!dialog.open&&now-previous>32){
+      age+=Math.min(80,now-previous)/1000
+      cx+=(tx-cx)*.13;cy+=(ty-cy)*.13
+      if(age>=next){ingest();next=age+2}
+      const command='> INSERT INTO events'
+      log.textContent='$ extract --batch '+batch+'\n> validate '+history.at(-1)+' events  [OK]\n'+command.slice(0,Math.floor((2-next+age)*17))
+      draw()
+    }
+    if(now-previous>32)previous=now
+    requestAnimationFrame(loop)
+  }
+  requestAnimationFrame(loop)
+})()
+const quickOpen=document.createElement('div')
+quickOpen.className='serverKeys'
+document.querySelectorAll('.rack').forEach((rack,i)=>{
+  const key=document.createElement('button')
+  const number='0'+(i+1)
+  key.textContent=number+' '+rack.querySelector('em').lastChild.textContent
+  key.onclick=()=>rack.click()
+  rack.dataset.number=number
+  quickOpen.append(key)
+})
+document.querySelector('#room').after(quickOpen)
