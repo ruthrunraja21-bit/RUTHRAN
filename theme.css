@@ -163,3 +163,8 @@ dialog a{display:inline-block;margin-top:14px;color:var(--ice)}
 .talking:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 46%,#18fff124 49%,#18fff166 50%,transparent 51%);background-size:100% 200%;animation:sweep 3s linear infinite}
 @keyframes sweep{from{background-position:0 100%}to{background-position:0 0}}
 }
+#listen:not([hidden]){position:fixed;left:50%;transform:translateX(-50%);bottom:max(20px,env(safe-area-inset-bottom));z-index:99;display:flex;white-space:nowrap;border-radius:24px;overflow:hidden;box-shadow:0 0 22px #18fff155}
+#listen button{font:700 14px Space,sans-serif;background:var(--ice);color:#030509;border:none;border-radius:0;min-height:46px}
+#listen #dismissVoice{background:#202341;color:white;font-size:19px}
+#welcome{max-width:100%}
+@media(max-width:380px){#listen:not([hidden]){bottom:65px}}

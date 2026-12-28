@@ -33,7 +33,7 @@
     cancelAnimationFrame(frame)
     portrait.classList.remove('talking')
     panel.hidden = true
-    button.textContent = '▶ Meet Ruthran'
+    button.textContent = '▶ Play voice intro'
   }
   function stop() {
     track.pause()
@@ -41,6 +41,7 @@
     reset()
   }
   track.onplaying = () => {
+    invite.hidden = true
     cancelAnimationFrame(frame)
     panel.hidden = false
     button.textContent = '■ Stop intro'
@@ -48,9 +49,31 @@
     update()
   }
   track.onpause = track.onended = reset
-  track.onerror = () => { reset(); button.hidden = true }
-  const play = () => track.play().catch(reset)
-  button.hidden = !!track.error
+  const invite = get('listen')
+  track.controls = false
+  button.hidden = false
+  function unavailable() {
+    reset()
+    invite.hidden = true
+    button.textContent = '↻ Retry voice intro'
+    track.controls = true
+  }
+  track.onerror = unavailable
+  function play() {
+    invite.hidden = true
+    if (track.error) track.load()
+    track.play().catch(error => {
+      if (error.name === 'AbortError') return
+      if (error.name === 'NotAllowedError') invite.hidden = false
+      else unavailable()
+    })
+  }
+  get('startVoice').onclick = play
+  get('dismissVoice').onclick = () => { invite.hidden = true }
+  document.addEventListener('click', event => {
+    if (!invite.hidden && event.isTrusted &&
+        !event.target.closest('button,a,input,select,textarea,summary,dialog,audio')) play()
+  }, true)
   button.onclick = () => track.paused ? play() : stop()
   get('quiet').onclick = stop
   window.addEventListener('pagehide', stop)
