@@ -141,3 +141,12 @@ dialog::backdrop{background:#000c}
 .viewport img{display:block;object-fit:contain}
 dialog a{display:inline-block;margin-top:14px;color:var(--ice)}
 @media(max-width:760px){#workflow{grid-template-columns:1fr;gap:10px}.planet small{position:static;font-size:11px}.toolbar button{padding:9px}.toolbar strong{font-size:14px}.planet{margin-bottom:10px}}
+
+.data-drift{position:fixed;inset:0;overflow:hidden;pointer-events:none;user-select:none;z-index:-1}
+.data-drift span{position:absolute;left:0;display:flex;align-items:center;gap:7px;color:#57dcff;font:11px Jet,monospace;letter-spacing:2px;opacity:.24;animation:drift linear infinite}
+.data-drift span:nth-child(even){color:#b695ff}
+.data-drift span:after{content:'';width:45px;height:2px;background:linear-gradient(90deg,transparent,currentColor);border-right:4px solid white;box-shadow:4px 0 9px -3px currentColor}
+.data-drift span:empty{opacity:.38}
+.data-drift span:empty:after{width:24px}
+@keyframes drift{from{transform:translate3d(-145px,0,0)}to{transform:translate3d(101vw,0,0)}}
+@media(max-width:760px){.data-drift span:nth-child(n+12){display:none}.data-drift span{font-size:9px;opacity:.18}}

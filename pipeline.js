@@ -99,3 +99,20 @@ new IntersectionObserver(([e])=>seen=e.isIntersecting).observe(room)
   requestAnimationFrame(animate)
 })()
 document.querySelector('#runBatch').onclick=()=>{ingest();next=age+2}
+
+// Sparse background packets share the site's CSS pause control.
+;(()=>{
+  const field=document.createElement('div')
+  field.className='data-drift'
+  field.setAttribute('aria-hidden','true')
+  for(let i=0;i<24;i++){
+    const bit=document.createElement('span')
+    const seconds=24+(i*7)%19
+    bit.style.top=(2+(i*37)%96)+'%'
+    bit.style.animationDuration=seconds+'s'
+    bit.style.animationDelay=-(seconds*((i*61+17)%100)/100)+'s'
+    if(i%3===0)bit.textContent=((i*13+41)%256).toString(2).padStart(8,'0')
+    field.append(bit)
+  }
+  document.body.prepend(field)
+})()
