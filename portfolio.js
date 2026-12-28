@@ -66,3 +66,28 @@ document.querySelector('#copy').onclick=async()=>{
     feedback.textContent='Copy the selected text manually and email ruthrunraja21@gmail.com.'
   }
 }
+
+const viewer=document.querySelector('#architecture')
+const mapImage=viewer.querySelector('img')
+const mapBase=document.currentScript.src||document.baseURI
+let zoom=1
+function setZoom(value){
+  zoom=Math.min(6,Math.max(1,value))
+  mapImage.style.width=zoom*100+'%'
+  mapImage.style.maxHeight=zoom===1?'60vh':'none'
+}
+document.addEventListener('click',event=>{
+  const control=event.target.closest('.map')
+  if(!control)return
+  const file=control.dataset.file
+  const title=control.closest('article,#brief').querySelector('h3').textContent
+  viewer.querySelector('strong').textContent=title
+  viewer.querySelector('a').href='https://gitdiagram.com/ruthrunraja21-bit/'+file
+  mapImage.src=new URL(file+'.svg',mapBase)
+  mapImage.alt=title+' application architecture'
+  setZoom(1)
+  viewer.showModal()
+})
+viewer.querySelector('#plus').onclick=()=>setZoom(zoom*1.5)
+viewer.querySelector('#minus').onclick=()=>setZoom(zoom/1.5)
+viewer.querySelector('#exitMap').onclick=()=>viewer.close()

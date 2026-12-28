@@ -9,3 +9,4 @@ Edit index.html and mirror changes to ruthran-portfolio/index.html, prefixing lo
 portfolio.js refreshes public GitHub repositories on load and every 30 minutes while visible. LinkedIn is a profile link. No credentials are required.
 
 Space Grotesk, Anton and JetBrains Mono are bundled under OFL.txt, Anton-OFL.txt and Mono-OFL.txt respectively.
+The globe uses Natural Earth public-domain land polygons and illustrative data routes. The three architecture diagrams are adapted from the supplied GitDiagram screenshots.

@@ -99,7 +99,6 @@ form .primary{transform:none;padding:12px}
 #log{color:#ceb7ff;white-space:pre-wrap}
 #log:after{content:'▌';color:cyan;animation:blink .7s infinite}
 #cursor{position:fixed;pointer-events:none;inset:0;z-index:12;background:radial-gradient(180px circle at var(--x,-500px) var(--y,-500px),#43c8ff14,transparent)}
-#network{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.6}
 @media(max-width:950px){
 .offers,#feed{gap:10px}.offers a{grid-template-columns:42% 48% 10%}.offers h3{font-size:17px}
 .tools b{gap:4px}#servers{gap:2%}.rack:before{width:18px}.rack:after{height:18px}
@@ -125,3 +124,20 @@ section:not(.hero),footer{padding-block:32px}
 #servers .rack{font-family:Space,sans-serif}
 @media(max-width:430px){.rack b{font-size:10px;padding:1px;overflow-wrap:anywhere}.rack{aspect-ratio:.56}.offers h3{font-size:21px}}
 @media(max-width:760px){nav{font-size:clamp(11px,3.3vw,15px);gap:4px}}
+.planet{position:relative;text-align:center}
+#globe{width:100%;display:block;cursor:grab;touch-action:pan-y}
+#globe:active{cursor:grabbing}
+.planet small{position:absolute;bottom:0;right:5%;color:#aac9e0}
+#workflow{display:grid;grid-template-columns:35% 62%;gap:3%;align-items:center;border-bottom:1px solid #54426d}
+#workflow h2{margin-top:16px}
+#workflow h2:after{display:none}
+.map{display:block;padding:10px 15px;margin:14px 0;color:var(--ice);border-color:#396588}
+#brief p{max-width:92ch}
+dialog{width:min(96vw,1350px);border:1px solid #7066a9;background:#090e1b;color:white;border-radius:14px;padding:16px}
+dialog::backdrop{background:#000c}
+.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:14px}
+.toolbar strong{margin-right:auto;font-family:Space}
+.viewport{overflow:auto;max-height:67vh}
+.viewport img{display:block;object-fit:contain}
+dialog a{display:inline-block;margin-top:14px;color:var(--ice)}
+@media(max-width:760px){#workflow{grid-template-columns:1fr;gap:10px}.planet small{position:static;font-size:11px}.toolbar button{padding:9px}.toolbar strong{font-size:14px}.planet{margin-bottom:10px}}
