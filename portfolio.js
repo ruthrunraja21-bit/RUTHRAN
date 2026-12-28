@@ -40,17 +40,6 @@ async function refresh(){
 }
 refresh()
 setInterval(()=>{if(!document.hidden)refresh()},1800000)
-// Let LinkedIn render its public profile card. Keep the direct link available.
-const badge=document.querySelector('.badge-base')
-const observer=new IntersectionObserver(entries=>{
-  if(!entries.some(e=>e.isIntersecting))return
-  observer.disconnect()
-  const script=document.createElement('script')
-  script.src='https://platform.linkedin.com/badges/js/profile.js'
-  script.async=true
-  document.body.append(script)
-},{rootMargin:'400px'})
-observer.observe(document.querySelector('#about'))
 
 const inquiry=document.querySelector('#inquiry')
 const feedback=inquiry.querySelector('[role=status]')

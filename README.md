@@ -4,8 +4,8 @@ Static site with no build step. Run `python3 -m http.server 8000` from this dire
 
 GitHub Pages serves the root of gh-pages. To release changes after committing on main, run `git push origin main main:gh-pages`. Live URL https://ruthrunraja21-bit.github.io/RUTHRAN/
 
-Edit index.html for project write-ups, services, email and biography. The topic buttons derive from data-topic attributes. theme.css extends the base styles. pipeline.js animates the portrait and pipeline graphics.
+Edit index.html and mirror changes to ruthran-portfolio/index.html, prefixing local file paths there with ../. The rack briefs come from the seven project articles. Keep the short labels in pipeline.js in the same order. The demo generates synthetic records in browser memory. The contact form opens an email draft.
 
-portfolio.js requests public GitHub repositories on load and every 30 minutes while visible. It shows the latest three nonempty, nonfork, unarchived repositories excluding this site. Failed requests use cached results or a profile link. No tokens required. LinkedIn controls its public badge and may block it. The profile link remains available. The badge does not import employment history or posts. Opening the site can send requests to GitHub and LinkedIn.
+portfolio.js refreshes public GitHub repositories on load and every 30 minutes while visible. LinkedIn is a profile link. No credentials are required.
 
-Space Grotesk is bundled under OFL.txt.
+Space Grotesk, Anton and JetBrains Mono are bundled under OFL.txt, Anton-OFL.txt and Mono-OFL.txt respectively.
