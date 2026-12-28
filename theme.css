@@ -150,3 +150,16 @@ dialog a{display:inline-block;margin-top:14px;color:var(--ice)}
 .data-drift span:empty:after{width:24px}
 @keyframes drift{from{transform:translate3d(-145px,0,0)}to{transform:translate3d(101vw,0,0)}}
 @media(max-width:760px){.data-drift span:nth-child(n+12){display:none}.data-drift span{font-size:9px;opacity:.18}}
+
+#meet,#quiet{font:14px Jet,monospace;color:var(--ice);background:#03151f;border:1px solid #21ccce99;border-radius:24px;padding:9px 17px;white-space:nowrap}
+#meet{position:relative;margin:0 0 12px}
+#meet:hover,#quiet:hover{box-shadow:0 0 18px #18fff146}
+#speech:not([hidden]){position:fixed;z-index:100;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(570px,94vw);display:flex;align-items:center;justify-content:space-between;gap:10px;background:#080c1bf7;border:1px solid #7662ba;border-radius:18px;padding:12px 15px;font:16px/1.4 Arial;box-shadow:0 6px 32px #0009}
+.portrait{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;padding-top:0}
+.portrait i{display:none}
+.talking i{display:block;position:relative;top:29%;height:5px;width:3px;border-radius:4px;background:var(--ice);box-shadow:0 0 9px cyan;transition:height 70ms}
+.talking i:nth-child(even){background:#d799ff}
+@media(prefers-reduced-motion:no-preference){
+.talking:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 46%,#18fff124 49%,#18fff166 50%,transparent 51%);background-size:100% 200%;animation:sweep 3s linear infinite}
+@keyframes sweep{from{background-position:0 100%}to{background-position:0 0}}
+}
