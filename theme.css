@@ -83,3 +83,11 @@ html{overflow-x:clip}.hero{overflow:clip;overflow-clip-margin:6vw}
 .degree{max-width:535px}
 figure img{border-radius:0 0 36% 36%}
 @media(max-width:365px){.brand{font-size:15px}.intro h2{font-size:6.8vw}}
+.orbit{position:absolute;inset:-10%;width:120%;height:120%;background:none;pointer-events:none;filter:drop-shadow(0 0 7px #30baff67)}
+.halo{background:radial-gradient(circle at 44% 36%,#2ccaff90,#203d9488 62%,#101839)}
+.streams{opacity:.54}
+.flow>div{cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.flow>div:hover,.flow>div[aria-pressed=true],.flow>div:focus-visible{border-color:#71e8ff;box-shadow:0 0 26px #218bfe32;outline:1px solid #59eaff77}
+.note{font-size:15px;line-height:1.6;text-align:center;margin:-30px auto 34px;max-width:840px;color:#abc6e6}
+.sub .social{margin:0}
+@media(max-width:800px){.note{font-size:13px;margin:-20px auto 28px}.flow>div{border-radius:9px}.flow>div[aria-pressed=true]{color:var(--accent)}}
