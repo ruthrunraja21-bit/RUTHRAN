@@ -168,3 +168,7 @@ dialog a{display:inline-block;margin-top:14px;color:var(--ice)}
 #listen #dismissVoice{background:#202341;color:white;font-size:19px}
 #welcome{max-width:100%}
 @media(max-width:380px){#listen:not([hidden]){bottom:65px}}
+.voice-packet:not(:empty){position:absolute;top:26%;left:var(--px,50%);translate:-50% -100%;pointer-events:none;font:clamp(11px,1.1vw,17px) Jet,monospace;white-space:nowrap;color:var(--ice);padding:5px 10px;background:#030819ed;border:1px solid #18fff1;border-radius:8px;box-shadow:0 0 16px #18fff14d}
+.voice-packet:not(:empty):after{content:'';position:absolute;left:50%;bottom:-4px;width:7px;height:7px;background:cyan;border-radius:50%}
+#speech.docked:not([hidden]){position:absolute;bottom:10%;width:min(98%,580px);text-align:left;border-color:#18fff18c}
+@media(max-width:760px){#speech:not([hidden]){font-size:14px;padding:8px}#quiet{padding:8px}.voice-packet:not(:empty){left:clamp(25%,var(--px,50%),75%)!important}}

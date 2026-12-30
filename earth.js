@@ -54,6 +54,8 @@ const coastline=[[-180.0,180.0],[-180.0,180.0],[-180.0,180.0],[-180.0,180.0],[-1
       ctx.fillStyle='white';ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fill()
       ctx.strokeStyle='#f481ff';ctx.beginPath();ctx.arc(x,y,7+3*sin(time*2+x),0,7);ctx.stroke()
     }
+    const packet = globe.parentElement.querySelector(".voice-packet")
+    let tagged = false
     routes.forEach((path,k)=>{
       ctx.beginPath()
       let start=true
@@ -68,6 +70,14 @@ const coastline=[[-180.0,180.0],[-180.0,180.0],[-180.0,180.0],[-180.0,180.0],[-1
         if(i<=flying&&flying-i<7)dots.push([x,y,1-(flying-i)/7])
       })
       ctx.shadowColor='#b537ff';ctx.shadowBlur=8;ctx.lineWidth=1.7;ctx.strokeStyle='#dc73ffbe';ctx.stroke()
+      if (!tagged && packet?.textContent && dots.length) {
+        const [x,y] = dots[dots.length-1]
+        if (y < 55 && y > -325 && Math.abs(x)<420) {
+          packet.style.setProperty('--px',(50+x/12)+'%')
+          packet.style.top = (50+y/8.3)+'%'
+          tagged = true
+        }
+      }
       for(const [x,y,v] of dots){
         ctx.fillStyle='rgba(255,218,255,'+v+')';ctx.beginPath();ctx.arc(x,y,v*5,0,7);ctx.fill()
       }
