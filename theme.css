@@ -155,20 +155,29 @@ dialog a{display:inline-block;margin-top:14px;color:var(--ice)}
 #meet{position:relative;margin:0 0 12px}
 #meet:hover,#quiet:hover{box-shadow:0 0 18px #18fff146}
 #speech:not([hidden]){position:fixed;z-index:100;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(570px,94vw);display:flex;align-items:center;justify-content:space-between;gap:10px;background:#080c1bf7;border:1px solid #7662ba;border-radius:18px;padding:12px 15px;font:16px/1.4 Arial;box-shadow:0 6px 32px #0009}
-.portrait{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;padding-top:0}
-.portrait i{display:none}
-.talking i{display:block;position:relative;top:29%;height:5px;width:3px;border-radius:4px;background:var(--ice);box-shadow:0 0 9px cyan;transition:height 70ms}
-.talking i:nth-child(even){background:#d799ff}
-@media(prefers-reduced-motion:no-preference){
-.talking:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 46%,#18fff124 49%,#18fff166 50%,transparent 51%);background-size:100% 200%;animation:sweep 3s linear infinite}
-@keyframes sweep{from{background-position:0 100%}to{background-position:0 0}}
-}
 #listen:not([hidden]){position:fixed;left:50%;transform:translateX(-50%);bottom:max(20px,env(safe-area-inset-bottom));z-index:99;display:flex;white-space:nowrap;border-radius:24px;overflow:hidden;box-shadow:0 0 22px #18fff155}
 #listen button{font:700 14px Space,sans-serif;background:var(--ice);color:#030509;border:none;border-radius:0;min-height:46px}
 #listen #dismissVoice{background:#202341;color:white;font-size:19px}
 #welcome{max-width:100%}
 @media(max-width:380px){#listen:not([hidden]){bottom:65px}}
-.voice-packet:not(:empty){position:absolute;top:26%;left:var(--px,50%);translate:-50% -100%;pointer-events:none;font:clamp(11px,1.1vw,17px) Jet,monospace;white-space:nowrap;color:var(--ice);padding:5px 10px;background:#030819ed;border:1px solid #18fff1;border-radius:8px;box-shadow:0 0 16px #18fff14d}
-.voice-packet:not(:empty):after{content:'';position:absolute;left:50%;bottom:-4px;width:7px;height:7px;background:cyan;border-radius:50%}
-#speech.docked:not([hidden]){position:absolute;bottom:10%;width:min(98%,580px);text-align:left;border-color:#18fff18c}
-@media(max-width:760px){#speech:not([hidden]){font-size:14px;padding:8px}#quiet{padding:8px}.voice-packet:not(:empty){left:clamp(25%,var(--px,50%),75%)!important}}
+.guide{width:82px;height:auto;flex:none;filter:drop-shadow(0 0 9px #20caff65)}
+.guide .eyes,.guide .mouth{filter:drop-shadow(0 0 3px cyan)}
+#speech:not([hidden]),#listen:not([hidden]){left:16px;transform:none;bottom:max(18px,env(safe-area-inset-bottom));border:1px solid #685fc6;background:#0a1026f7;border-radius:23px;box-shadow:0 10px 36px #0009;gap:10px;padding:8px 12px}
+#speech:not([hidden]){width:min(520px,calc(100vw - 88px))}
+#speech span{flex:1;text-align:left}
+#listen #startVoice{display:flex;align-items:center;gap:12px;background:transparent;color:var(--ice);padding:0}
+#listen .guide{width:62px}
+#listen #dismissVoice{background:transparent}
+@media(prefers-reduced-motion:no-preference){
+.guide{animation:hoverBot 3s ease-in-out infinite}
+.eyes{transform-origin:50px 41px;animation:blinkBot 4s infinite}
+@keyframes hoverBot{50%{transform:translateY(-4px) rotate(-3deg)}}
+@keyframes blinkBot{0%,92%,98%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+}
+@media(max-width:620px){
+#speech:not([hidden]),#listen:not([hidden]){left:6px;padding:7px;gap:5px;font-size:14px;max-width:calc(100vw - 66px)}
+#speech:not([hidden]){width:calc(100vw - 66px)}
+.guide,#listen .guide{width:48px}
+#quiet{padding:7px;font-size:12px}
+#listen #startVoice{gap:4px;font-size:13px}
+}
